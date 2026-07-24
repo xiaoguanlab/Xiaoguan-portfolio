@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xiaoguan-os | 小罐的个人工作空间</title>
+  <meta name="description" content="小罐的个人工作空间，装着内容、项目、复盘和 AI 工作流。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <section class="boot-screen" id="bootScreen" aria-label="xiaoguan-os 启动终端">
+      <div class="macbook" id="macbook">
+        <div class="screen-bezel">
+          <div class="notch"></div>
+          <div class="terminal-screen">
+            <div class="terminal-titlebar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="terminal-title">xiaoguan@jar ~ zsh</span>
+            </div>
+            <div class="terminal-lines" id="terminalLines"></div>
+          </div>
+        </div>
+        <div class="hinge"></div>
+        <div class="base"></div>
+        <div class="shadow"></div>
+      </div>
+      <button class="skip-boot" id="skipBoot" type="button">skip intro</button>
+    </section>
+
+    <section class="desktop" id="desktop" aria-label="xiaoguan-os 桌面">
+      <div class="menu-bar">
+        <div class="menu-left">
+          <button class="menu-logo" data-open="about" aria-label="打开关于小罐">
+            <span class="logo-main">小罐</span>
+            <span class="logo-sub">xiaoguan-os</span>
+          </button>
+          <nav class="page-tabs" aria-label="xiaoguan-os 页面导航">
+            <button class="active" type="button" aria-current="page">主页</button>
+            <button class="placeholder" type="button" aria-disabled="true">作品集</button>
+            <button class="placeholder" type="button" aria-disabled="true">其他</button>
+          </nav>
+        </div>
+        <div class="menu-right">
+          <span>jar mode</span>
+          <span id="clock">--:--</span>
+        </div>
+      </div>
+
+      <div class="wallpaper" aria-hidden="true">
+        <span class="spark s1">*</span>
+        <span class="spark s2">*</span>
+        <span class="spark s3">*</span>
+        <span class="spark s4">*</span>
+        <span class="spark s5">*</span>
+        <div class="jar-orbit one"></div>
+        <div class="jar-orbit two"></div>
+      </div>
+
+      <div class="desktop-icons" id="desktopIcons">
+        <button class="desktop-icon" data-open="about" style="--col: 1; --row: 0;">
+          <span class="icon-art file txt"></span>
+          <span class="icon-label">小罐</span>
+        </button>
+        <button class="desktop-icon" data-open="resume" style="--col: 1; --row: 1;">
+          <span class="icon-art file pdf"></span>
+          <span class="icon-label">CV</span>
+        </button>
+        <button class="desktop-icon" data-open="projects" style="--col: 1; --row: 2;">
+          <span class="icon-art folder"></span>
+          <span class="icon-label">项目罐</span>
+        </button>
+        <button class="desktop-icon" data-open="workflow" style="--col: 0; --row: 0;">
+          <span class="icon-art app"></span>
+          <span class="icon-label">AI Lab</span>
+        </button>
+        <button class="desktop-icon" data-open="notes" style="--col: 0; --row: 1;">
+          <span class="icon-art file note"></span>
+          <span class="icon-label">Notes</span>
+        </button>
+        <button class="desktop-icon" data-open="contact" style="--col: 0; --row: 2;">
+          <span class="icon-art card"></span>
+          <span class="icon-label">Contact</span>
+        </button>
+      </div>
+
+      <div class="window-layer" id="windowLayer"></div>
+    </section>
+  </main>
+
+  <template id="tpl-about">
+    <article class="os-window text-window" data-title="about_xiaoguan.txt">
+      <section class="window-body prose">
+        <p class="eyebrow">about_xiaoguan.txt</p>
+        <div class="about-manifesto">
+          <div class="about-copy">
+            <p class="section-kicker">ABOUT / XIAOGUAN</p>
+            <h1 class="about-title">
+              <span>小罐是一只罐子，</span>
+              <mark>封存我的干货、想法和介绍。</mark>
+            </h1>
+            <p class="lead reveal-item">我做运营，也喜欢把重复出现的问题整理成工具。</p>
+            <p class="reveal-item">内容、私域、平台、活动和 AI 工作流，都是小罐里正在被分类和封存的东西。</p>
+          </div>
+        </div>
+        <div class="process-list" aria-label="小罐的工作方式">
+          <section class="reveal-item">
+            <span class="process-num">01</span>
+            <div>
+              <h3>问清楚</h3>
+              <p>用户为什么会被吸引？他们在哪里产生信任？转化路径有没有顺？</p>
+            </div>
+          </section>
+          <section class="reveal-item">
+            <span class="process-num">02</span>
+            <div>
+              <h3>拆路径</h3>
+              <p>从内容触达到私域承接，从平台流量到线下核销，把模糊的事拆成可执行的步骤。</p>
+            </div>
+          </section>
+          <section class="reveal-item">
+            <span class="process-num">03</span>
+            <div>
+              <h3>封存成工具</h3>
+              <p>复盘、话术、表格、Skill，都能变成下次更快开始的基础。</p>
+            </div>
+          </section>
+        </div>
+        <div class="quote-card about-summary reveal-item">xiaoguan-os 不是一个普通网页，它是一只可以打开的罐子。它更像我的个人工作空间：这里装着项目、复盘、工具，也装着我正在练习的一种工作方式。</div>
+      </section>
+    </article>
+  </template>
+
+  <template id="tpl-projects">
+    <article class="os-window folder-window dashboard-window" data-title="project_jars.folder">
+      <section class="window-body">
+        <p class="eyebrow">project_jars.folder</p>
+        <div class="dashboard-hero">
+          <div>
+            <p class="section-kicker">PROJECT JARS / DASHBOARD</p>
+            <h2>小罐项目库存仪表盘</h2>
+            <p class="lead small">把项目经历按「内容、转化、平台、活动、流程」封存起来，先看库存，再打开具体罐子。</p>
+          </div>
+        </div>
+        <div class="dashboard-metrics">
+          <div class="reveal-item"><strong>10W+</strong><span>公域曝光</span></div>
+          <div class="reveal-item"><strong>151W+</strong><span>单场直播 GMV</span></div>
+          <div class="reveal-item"><strong>20W+</strong><span>美团月销售额</span></div>
+          <div class="reveal-item"><strong>1596</strong><span>私域社群用户</span></div>
+          <div class="reveal-item"><strong>250W</strong><span>活动销售样本</span></div>
+          <div class="reveal-item"><strong>SOP</strong><span>流程沉淀</span></div>
+        </div>
+        <div class="jar-showcase">
+          <div class="jar-story-list">
+            <section class="jar-story reveal-item active" data-jar-title="内容增长罐" data-jar-metric="10W+ 曝光" data-jar-color="#F7D867" style="--jar-card-color:#F7D867">
+              <span class="jar-type">content growth</span>
+              <h3>内容增长罐</h3>
+              <p>把公众号、视频号、小红书里的选题、栏目、发布节奏和复盘封存起来。它装着品牌触达和用户信任的第一层路径。</p>
+              <button class="jar-action" data-open="ruoshui"><i></i><span>Open Jar</span></button>
+            </section>
+            <section class="jar-story reveal-item" data-jar-title="私域转化罐" data-jar-metric="151W+ GMV" data-jar-color="#E8DDFF" style="--jar-card-color:#E8DDFF">
+              <span class="jar-type">live conversion</span>
+              <h3>私域转化罐</h3>
+              <p>从直播主题、社群预热、互动机制到到店核销，封存一条从兴趣到成交的完整转化链路。</p>
+              <button class="jar-action" data-open="live"><i></i><span>Open Jar</span></button>
+            </section>
+            <section class="jar-story reveal-item" data-jar-title="本地生活罐" data-jar-metric="20W+ 月销" data-jar-color="#DCD6FF" style="--jar-card-color:#DCD6FF">
+              <span class="jar-type">local life</span>
+              <h3>本地生活罐</h3>
+              <p>把美团店铺、套餐设计、订单跟进和月度复盘封存成平台运营的基础库存。</p>
+              <button class="jar-action" data-open="meituan"><i></i><span>Open Jar</span></button>
+            </section>
+            <section class="jar-story reveal-item" data-jar-title="线下活动罐" data-jar-metric="250W 样本" data-jar-color="#F2B8CF" style="--jar-card-color:#F2B8CF">
+              <span class="jar-type">offline event</span>
+              <h3>线下活动罐</h3>
+              <p>封存节日活动、门店物料、人员统筹、现场接待和客资沉淀，记录一次活动如何被落到现场。</p>
+              <button class="jar-action" data-open="offline"><i></i><span>Open Jar</span></button>
+            </section>
+            <section class="jar-story reveal-item" data-jar-title="SOP 沉淀罐" data-jar-metric="可复用" data-jar-color="#C7F0FF" style="--jar-card-color:#C7F0FF">
+              <span class="jar-type">sop archive</span>
+              <h3>SOP 沉淀罐</h3>
+              <p>把话术、流程、客户分层和复盘模板封存起来，让经验不只停在一次项目里。</p>
+              <button class="jar-action" data-open="sop"><i></i><span>Open Jar</span></button>
+            </section>
+          </div>
+        </div>
+        <a class="portfolio-entry" href="assets/portfolio.pdf" target="_blank" rel="noreferrer">
+          <span>portfolio.pdf</span>
+          <b>打开完整作品集</b>
+        </a>
+      </section>
+    </article>
+  </template>
+
+  <template id="tpl-ruoshui">
+    <article class="os-window case-window jar-detail-window" data-title="Ruoshui_case.md">
+      <section class="window-body prose jar-detail-body">
+        <div class="jar-case-shell content-theme">
+          <aside class="jar-case-nav">
+            <p>Ruoshui_case.md</p>
+            <a href="#ruo-overview">01 总览</a>
+            <a href="#ruo-map">02 闭环地图</a>
+            <a href="#ruo-proof">03 结果证据</a>
+            <a href="#ruo-note">04 复盘</a>
+          </aside>
+          <div class="jar-case-content">
+            <section id="ruo-overview" class="mag-panel reveal-item">
+              <p class="section-kicker">COMPREHENSIVE OPS</p>
+              <h2>若水眼科综合运营项目</h2>
+              <p class="lead small">小罐负责的不只是发内容，而是把公众号、视频号、小红书、美团、私域社群、直播和线下活动串成一个运营闭环。</p>
+              <div class="doc-meta">
+                <span>Role: 新媒体运营经理 / 综合运营负责人</span>
+                <span>Type: 内容增长 + 转化闭环</span>
+              </div>
+            </section>
+            <section id="ruo-map" class="component-panel reveal-item">
+              <div class="panel-title"><h3>闭环地图</h3><span>operation loop</span></div>
+              <div class="case-map">
+                <div class="case-node"><span>01</span><b>公域内容</b><p>选题排期、审核发布、账号复盘。</p></div>
+                <div class="case-node"><span>02</span><b>私域直播</b><p>主题策划、社群预热、控场转化。</p></div>
+                <div class="case-node"><span>03</span><b>本地生活</b><p>店铺搭建、套餐设计、订单跟进。</p></div>
+                <div class="case-node"><span>04</span><b>线下增长</b><p>门店物料、人员统筹、客资沉淀。</p></div>
+                <div class="case-node"><span>05</span><b>SOP 沉淀</b><p>接待、转化、售后和复盘流程化。</p></div>
+              </div>
+            </section>
+            <section id="ruo-proof" class="component-panel reveal-item">
+              <div class="panel-title"><h3>结果证据</h3><span>proof data</span></div>
+              <div class="metric-grid case-proof">
+                <div><strong>10W+</strong><span>公域曝光</span></div>
+                <div><strong>20W+</strong><span>美团月销售额</span></div>
+                <div><strong>151W+</strong><span>单场直播 GMV</span></div>
+                <div><strong>1596</strong><span>社群沉淀用户</span></div>
+              </div>
+            </section>
+            <section id="ruo-note" class="pull-note reveal-item">这只罐子封存的是一个完整运营闭环：不是单点动作，而是让每一步都能接住下一步。</section>
+          </div>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="tpl-live">
+    <article class="os-window data-window jar-detail-window" data-title="Live_GMV.xlsx">
+      <section class="window-body prose jar-detail-body">
+        <div class="jar-case-shell live-theme">
+          <aside class="jar-case-nav">
+            <p>live_conversion.jar</p>
+            <a href="#live-overview">01 直播目标</a>
+            <a href="#live-funnel">02 转化漏斗</a>
+            <a href="#live-proof">03 数据证据</a>
+            <a href="#live-review">04 复盘口径</a>
+          </aside>
+          <div class="jar-case-content">
+            <section id="live-overview" class="mag-panel reveal-item">
+              <p class="section-kicker">PRIVATE LIVE OPS</p>
+              <h2>把一场直播，做成一条能继续滚动的转化链路。</h2>
+              <p class="lead small">这只罐子封存的是私域直播从“用户为什么要来”到“成交之后怎么接住”的全过程：主题、选品、社群、脚本、互动、成交、核销和复盘。</p>
+              <div class="doc-meta">
+                <span>Role: 直播策划 / 社群转化 / 复盘沉淀</span>
+                <span>Output: 48W+ 到 151W+ 单场 GMV</span>
+              </div>
+            </section>
+            <section id="live-funnel" class="component-panel reveal-item">
+              <div class="panel-title"><h3>转化漏斗</h3><span>conversion flow</span></div>
+              <div class="live-funnel">
+                <div class="funnel-step"><b>预热</b><span>6 个社群</span><p>福利页、购买须知、好友邀约机制，让用户在直播前先理解权益。</p></div>
+                <div class="funnel-step"><b>互动</b><span>15 分钟礼品</span><p>观看时长礼品、购买抽奖、邀约阶梯奖励，提高停留和参与。</p></div>
+                <div class="funnel-step"><b>成交</b><span>48W+ -> 151W+</span><p>从首场成交到后续迭代，用话术、选品和用户运营放大结果。</p></div>
+                <div class="funnel-step"><b>核销</b><span>门店承接</span><p>直播后联动门店和销售推进订单核销，沉淀直播 SOP。</p></div>
+              </div>
+            </section>
+            <section id="live-proof" class="component-panel reveal-item">
+              <div class="panel-title"><h3>数据证据</h3><span>proof table</span></div>
+              <div class="sheet compact-sheet">
+                <div class="sheet-row head"><span>指标</span><span>结果</span><span>说明</span></div>
+                <div class="sheet-row"><span>首场直播 GMV</span><strong>48W+</strong><span>主题、选品、脚本到控场完整主导</span></div>
+                <div class="sheet-row"><span>后续单场 GMV</span><strong>151W+</strong><span>通过话术、用户运营和选品策略迭代增长</span></div>
+                <div class="sheet-row"><span>社群沉淀</span><strong>1596</strong><span>6 个直播社群承接预热和转化</span></div>
+                <div class="sheet-row"><span>种子用户</span><strong>1101</strong><span>形成可继续运营的精准用户池</span></div>
+              </div>
+            </section>
+            <section id="live-review" class="pull-note reveal-item">最有成就感的不是数字本身，而是这套链路后来能被继续复用：下一场直播不再从零开始，而是从上一场的反馈里继续长出来。</section>
+          </div>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="tpl-meituan">
+    <article class="os-window case-window jar-detail-window" data-title="Meituan_ops.app">
+      <section class="window-body prose jar-detail-body">
+        <div class="jar-case-shell meituan-theme">
+          <aside class="jar-case-nav">
+            <p>meituan_ops.jar</p>
+            <a href="#mei-overview">01 平台定位</a>
+            <a href="#mei-board">02 运营面板</a>
+            <a href="#mei-stack">03 商品结构</a>
+            <a href="#mei-proof">04 结果</a>
+          </aside>
+          <div class="jar-case-content">
+            <section id="mei-overview" class="mag-panel reveal-item">
+              <p class="section-kicker">LOCAL LIFE OPS</p>
+              <h2>把本地生活平台，变成门店稳定获客的入口。</h2>
+              <p class="lead small">美团不是单纯上套餐。它更像一个小型货架系统：用户看到什么、先买什么、怎样到店、谁来跟进，都需要被设计。</p>
+            </section>
+            <section id="mei-board" class="component-panel reveal-item">
+              <div class="panel-title"><h3>运营面板</h3><span>platform board</span></div>
+              <div class="platform-board">
+                <div class="platform-card"><span>店铺基础</span><b>资质 / 分类 / 页面</b><p>完善门店基础信息、资质展示、业务分类和视觉入口。</p></div>
+                <div class="platform-card"><span>活动配置</span><b>券包 / 节点 / 权益</b><p>结合平台节点与门店节奏设置活动入口，保证页面有理由被点击。</p></div>
+                <div class="platform-card"><span>订单承接</span><b>销售 / 门店联动</b><p>跟进咨询、预约、到店和后续成交，让平台流量有人接住。</p></div>
+                <div class="platform-card"><span>月度复盘</span><b>客资 / 到店 / 成交</b><p>拆解来源渠道、到店率、成交转化率和客户年龄结构。</p></div>
+              </div>
+            </section>
+            <section id="mei-stack" class="component-panel reveal-item">
+              <div class="panel-title"><h3>商品结构</h3><span>offer stack</span></div>
+              <div class="offer-stack">
+                <div><small>入门</small><b>检测 / 验光</b><span>降低到店门槛</span></div>
+                <div><small>体验</small><b>体验产品</b><span>让用户先感受服务</span></div>
+                <div><small>转化</small><b>配镜 / 视力管理</b><span>承接明确需求</span></div>
+              </div>
+            </section>
+            <section id="mei-proof" class="component-panel reveal-item">
+              <div class="panel-title"><h3>结果</h3><span>steady output</span></div>
+              <div class="metric-grid compact case-proof">
+                <div><strong>20W+</strong><span>稳定月销售额</span></div>
+                <div><strong class="metric-word">月度</strong><span>平台复盘机制</span></div>
+                <div><strong class="metric-word">套餐</strong><span>检测 / 验光 / 体验 / 转化</span></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="tpl-offline">
+    <article class="os-window case-window jar-detail-window" data-title="Offline_event.key">
+      <section class="window-body prose jar-detail-body">
+        <div class="jar-case-shell offline-theme">
+          <aside class="jar-case-nav">
+            <p>offline_event.jar</p>
+            <a href="#off-overview">01 活动目标</a>
+            <a href="#off-timeline">02 现场链路</a>
+            <a href="#off-proof">03 结果证据</a>
+            <a href="#off-note">04 复盘</a>
+          </aside>
+          <div class="jar-case-content">
+            <section id="off-overview" class="mag-panel reveal-item">
+              <p class="section-kicker">OFFLINE GROWTH</p>
+              <h2>让线上权益，真的在门店现场发生。</h2>
+              <p class="lead small">线下活动罐封存的是“落地感”：主题、物料、人员、现场调整、客资沉淀，每一环都要能被看见，也要能被接住。</p>
+            </section>
+            <section id="off-timeline" class="component-panel reveal-item">
+              <div class="panel-title"><h3>现场链路</h3><span>event timeline</span></div>
+              <div class="event-timeline">
+                <div class="event-step"><span>01</span><div><h3>活动主题</h3><p>围绕国庆福利、配镜买单、体验官招募设计活动权益。</p></div></div>
+                <div class="event-step"><span>02</span><div><h3>物料陈列</h3><p>规划海报物料、门店陈列和现场展台，让活动在门店被看见。</p></div></div>
+                <div class="event-step"><span>03</span><div><h3>人员统筹</h3><p>覆盖 5 家门店，协调约 20 名人员完成接待、留资和跟进。</p></div></div>
+                <div class="event-step"><span>04</span><div><h3>现场调整</h3><p>根据客流和咨询情况调整话术、陈列和人员分工。</p></div></div>
+                <div class="event-step"><span>05</span><div><h3>客资沉淀</h3><p>线上小程序权益承接，活动周期沉淀线上线下客资。</p></div></div>
+              </div>
+            </section>
+            <section id="off-proof" class="component-panel reveal-item">
+              <div class="panel-title"><h3>结果证据</h3><span>site data</span></div>
+              <div class="metric-grid compact case-proof">
+                <div><strong class="metric-combo"><span class="metric-num">5</span><span class="metric-unit">家</span></strong><span>门店覆盖</span></div>
+                <div><strong class="metric-combo"><span class="metric-num">20</span><span class="metric-unit">人</span></strong><span>人员统筹</span></div>
+                <div><strong>1000+</strong><span>客资沉淀</span></div>
+                <div><strong>250W</strong><span>小程序销售样本</span></div>
+              </div>
+            </section>
+            <section id="off-note" class="pull-note reveal-item">线下活动最考验细节：页面上写好的权益，最终要落到一张海报、一次接待、一句解释和一次跟进里。</section>
+          </div>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="tpl-sop">
+    <article class="os-window case-window jar-detail-window" data-title="SOP_archive.folder">
+      <section class="window-body prose jar-detail-body">
+        <div class="jar-case-shell sop-theme">
+          <aside class="jar-case-nav">
+            <p>sop_archive.jar</p>
+            <a href="#sop-overview">01 为什么沉淀</a>
+            <a href="#sop-library">02 文件库</a>
+            <a href="#sop-method">03 使用方式</a>
+          </aside>
+          <div class="jar-case-content">
+            <section id="sop-overview" class="mag-panel reveal-item">
+              <p class="section-kicker">PROCESS ARCHIVE</p>
+              <h2>SOP 不是把人变成机器，而是把经验从脑子里拿出来。</h2>
+              <p class="lead small">这只罐子里放的是可复用的工作结构：平台配置、客户接待、社群运营、直播复盘、售中转化和售后维护。</p>
+            </section>
+            <section id="sop-library" class="component-panel reveal-item">
+              <div class="panel-title"><h3>文件库</h3><span>archive cards</span></div>
+              <div class="sop-library">
+                <div class="sop-file"><span>.sop</span><h3>平台运营 SOP</h3><p>店铺信息、商品配置、活动上架、订单跟进和月度分析的标准步骤。</p></div>
+                <div class="sop-file"><span>.talk</span><h3>客户接待话术</h3><p>把常见咨询、需求判断、到店邀约和售后维护整理成可复用话术。</p></div>
+                <div class="sop-file"><span>.crm</span><h3>客户分层规则</h3><p>根据来源、需求强度和消费阶段，拆出不同跟进策略。</p></div>
+                <div class="sop-file"><span>.live</span><h3>直播复盘模板</h3><p>围绕 GMV、互动、社群沉淀、核销和反馈形成下一场优化动作。</p></div>
+                <div class="sop-file"><span>.flow</span><h3>售中转化流程</h3><p>从咨询到成交的关键节点、负责人和检查项。</p></div>
+                <div class="sop-file"><span>.care</span><h3>售后维护流程</h3><p>让服务后续动作更一致，也为复购和口碑沉淀留出入口。</p></div>
+              </div>
+            </section>
+            <section id="sop-method" class="component-panel reveal-item">
+              <div class="panel-title"><h3>使用方式</h3><span>from case to tool</span></div>
+              <div class="method-strip">
+                <span>记录真实动作</span>
+                <span>拆出关键节点</span>
+                <span>补上负责人和检查项</span>
+                <span>用复盘继续更新</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="tpl-workflow">
+    <article class="os-window workflow-window" data-title="workflow_lab.app">
+      <section class="window-body">
+        <p class="eyebrow">workflow_lab.app</p>
+        <h2>小罐的 AI 工作流实验室</h2>
+        <p class="lead small">小罐不是把 AI 当成一个会聊天的软件，而是把它当成可以一起整理经验、搭建流程、生成工具的工作搭子。</p>
+        <div class="app-toolbar">
+          <span class="traffic-mini"></span>
+          <span>input</span>
+          <span>process</span>
+          <span>output</span>
+          <strong>vibe coding ready</strong>
+        </div>
+        <div class="workflow-grid">
+          <div class="workflow-card"><span class="app-badge">content</span><h3>内容矩阵选题策划器</h3><p><b>输入</b> 平台、用户画像、热点和业务目标。<br><b>输出</b> 内容支柱、选题排期、标题方向、转化动作和观察指标。</p></div>
+          <div class="workflow-card"><span class="app-badge">local life</span><h3>本地生活竞品套餐分析器</h3><p><b>输入</b> 竞品套餐、价格、标题、卖点和评价。<br><b>输出</b> 套餐结构、价格梯度、详情页优化和上新建议。</p></div>
+          <div class="workflow-card"><span class="app-badge">live</span><h3>直播复盘报告生成器</h3><p><b>输入</b> GMV、观看人数、社群人数、核销情况和用户反馈。<br><b>输出</b> 问题定位和下一场优化动作。</p></div>
+          <div class="workflow-card"><span class="app-badge">crm</span><h3>客户分层与话术助手</h3><p><b>输入</b> 来源、需求强度和消费阶段。<br><b>输出</b> 接待重点、跟进话术和转化提醒。</p></div>
+          <div class="workflow-card"><span class="app-badge">sop</span><h3>SOP 整理器</h3><p><b>输入</b> 一段真实业务流程。<br><b>输出</b> 步骤、负责人、检查项和复盘指标。</p></div>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="tpl-notes">
+    <article class="os-window text-window" data-title="notes_from_jar.txt">
+      <section class="window-body prose">
+        <p class="eyebrow">notes_from_jar.txt</p>
+        <h2>一些小罐的运营笔记</h2>
+        <ol class="notes-list">
+          <li>内容不是为了热闹，是为了让用户更容易理解和信任。</li>
+          <li>转化不是最后一步，而是从选题、页面、话术、活动机制里一点点铺出来的。</li>
+          <li>复盘不只是总结结果，而是找到下一次可以调整的具体动作。</li>
+          <li>SOP 不是为了把人变成机器，而是为了减少重复沟通。</li>
+          <li>AI 最适合帮我处理那些有结构、会重复、需要沉淀的工作。</li>
+        </ol>
+      </section>
+    </article>
+  </template>
+
+  <template id="tpl-contact">
+    <article class="os-window contact-window" data-title="contact.card">
+      <section class="window-body">
+        <div class="contact-shell">
+          <section class="contact-hero reveal-item">
+            <div>
+              <p class="eyebrow">contact.card</p>
+              <h2>contact 小罐</h2>
+              <div class="contact-status"><i></i><span>available for interview / collab</span></div>
+            </div>
+            <div class="avatar-widget" aria-label="小罐在线">
+              <img src="assets/avatar.png" alt="小罐头像" class="contact-avatar">
+              <span class="online-dot"></span>
+              <b>小罐在线</b>
+            </div>
+          </section>
+          <section class="contact-panel reveal-item">
+            <div class="panel-title"><h3>通讯录</h3><span>system settings</span></div>
+            <div class="contact-card">
+              <div><span>邮箱</span><a href="mailto:zhanginkstone@163.com">zhanginkstone@163.com</a><button data-copy="zhanginkstone@163.com">copy</button></div>
+              <div><span>微信</span><strong>iSleepz2Z</strong><button data-copy="iSleepz2Z">copy</button></div>
+              <div><span>手机</span><a href="tel:15900364811">15900364811</a><button data-copy="15900364811">copy</button></div>
+            </div>
+          </section>
+          <section class="contact-panel reveal-item">
+            <div class="panel-title"><h3>可以聊什么</h3><span>conversation ports</span></div>
+            <div class="contact-command-list">
+              <div><kbd>/role</kbd><strong>聊岗位</strong><span>新媒体运营、内容运营、本地生活运营</span></div>
+              <div><kbd>/project</kbd><strong>聊项目</strong><span>直播转化、私域社群、活动落地、SOP</span></div>
+              <div><kbd>/ai</kbd><strong>聊 AI</strong><span>vibe coding、AI 工作流、提效工具</span></div>
+              <div><kbd>/portfolio</kbd><strong>聊作品</strong><span>作品集、项目复盘、运营案例</span></div>
+            </div>
+          </section>
+          <p class="contact-note reveal-item">如果你打开到这里，说明这只罐子已经递到你手边了。欢迎敲罐，我会认真回复。</p>
+          <div class="tag-row contact-tags reveal-item">
+            <span>新媒体运营</span><span>私域转化</span><span>本地生活平台</span><span>AI 工作流</span><span>Vibe Coding</span>
+          </div>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="tpl-resume">
+    <article class="os-window resume-window" data-title="resume_张佳蕾.pdf">
+      <section class="window-body pdf-body">
+        <iframe src="assets/resume-zhang-jialei.pdf" title="张佳蕾正式简历 PDF"></iframe>
+      </section>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
